@@ -1168,14 +1168,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-size: 11.5px;
     color: var(--text-muted);
   }
-  button.source-tag {
+  button.source-tag,
+  a.source-tag {
     background: transparent;
     border: none;
     border-bottom: 1px dashed var(--border);
     padding: 0 1px;
     cursor: pointer;
+    text-decoration: none;
   }
-  button.source-tag:hover {
+  button.source-tag:hover,
+  a.source-tag:hover {
     color: var(--accent);
     border-bottom-color: var(--accent);
   }
@@ -2384,7 +2387,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           ${(r.roles || []).filter(role => role !== r.category_label).map(role => `<button class="badge badge-role" style="border:none;cursor:pointer;" data-jump-role="${esc(role)}">${esc(role)}</button>`).join("")}
           <span class="badge badge-${esc(r.status)}">${esc(STATUS_LABEL[r.status] || r.status)}</span>
           <span class="badge badge-ver">${esc(r.version)}</span>
-          <button class="source-tag" id="recipeSourceBtn" title="点击复制 GitHub 源文件链接">${esc(r.source_file)}</button>
+          <a class="source-tag" href="${esc(r.source_uri)}" target="_blank" rel="noopener noreferrer" title="在新窗口打开 GitHub 源文件">${esc(r.source_file)} ↗</a>
         </div>
         <h1 style="margin:0 0 8px;font-size:26px;line-height:1.3;letter-spacing:-0.02em;">${esc(r.title)}<button class="anchor-link" data-page-anchor="" title="复制本页链接" aria-label="复制本页链接">#</button></h1>
 
@@ -2436,8 +2439,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     `;
 
     document.getElementById("backBtn").onclick = () => navigate(`cat:${r.category}`);
-    const recipeSourceBtn = document.getElementById("recipeSourceBtn");
-    recipeSourceBtn.onclick = () => copyText(r.source_uri, recipeSourceBtn, r.source_file, "已复制链接");
     const toggleDraftBtn = document.getElementById("toggleDraftBtn");
     toggleDraftBtn.onclick = () => {
       toggleDraft(r.id);
@@ -2603,7 +2604,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <p class="page-sub">点击菜单卡片查看汇总用量、采购清单、执行时间线与本场反馈</p>
         </div>
         <div class="doc-actions">
-          <button class="source-tag" id="docSourceBtn" title="点击复制 GitHub 源文件链接">${esc(doc.source_file)}</button>
+          <a class="source-tag" href="${esc(doc.source_uri)}" target="_blank" rel="noopener noreferrer" title="在新窗口打开 GitHub 源文件">${esc(doc.source_file)} ↗</a>
           <span class="source-tag">${menus.length} 份</span>
         </div>
       </div>
@@ -2625,8 +2626,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>` : `<div class="empty">这一年还没有记录菜单。</div>`}
     `;
 
-    const docSourceBtn = document.getElementById("docSourceBtn");
-    docSourceBtn.onclick = () => copyText(doc.source_uri, docSourceBtn, doc.source_file, "已复制链接");
     bindAnchorButtons();
     els.main.querySelectorAll("[data-open-menu]").forEach(c => {
       c.onclick = () => navigate(`menu:${c.dataset.openMenu}`);
@@ -2694,7 +2693,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="doc-bar">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <button class="icon-btn" id="backMenuListBtn">← 返回 ${esc(backLabel)}</button>
-          <button class="source-tag" id="docSourceBtn" title="点击复制 GitHub 源文件链接">${esc(doc.source_file)}</button>
+          <a class="source-tag" href="${esc(doc.source_uri)}" target="_blank" rel="noopener noreferrer" title="在新窗口打开 GitHub 源文件">${esc(doc.source_file)} ↗</a>
         </div>
         <div class="doc-actions">
           <button class="icon-btn" id="copyDocMdBtn">复制 Markdown</button>
@@ -2707,8 +2706,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     `;
 
     document.getElementById("backMenuListBtn").onclick = () => navigate(`doc:${doc.id}`);
-    const docSourceBtn = document.getElementById("docSourceBtn");
-    docSourceBtn.onclick = () => copyText(doc.source_uri, docSourceBtn, doc.source_file, "已复制链接");
     bindAnchorButtons();
     const copyDocMdBtn = document.getElementById("copyDocMdBtn");
     copyDocMdBtn.onclick = () => copyText(entry.markdown, copyDocMdBtn, "复制 Markdown");
@@ -2805,7 +2802,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     els.main.innerHTML = `
       <div class="doc-bar">
-        <button class="source-tag" id="docSourceBtn" title="点击复制 GitHub 源文件链接">${esc(doc.source_file)}</button>
+        <a class="source-tag" href="${esc(doc.source_uri)}" target="_blank" rel="noopener noreferrer" title="在新窗口打开 GitHub 源文件">${esc(doc.source_file)} ↗</a>
         <div class="doc-actions">
           <button class="icon-btn" id="copyDocMdBtn">复制 Markdown</button>
           <button class="icon-btn" id="resetDocChk" style="display:none;">重置勾选</button>
@@ -2819,8 +2816,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <article class="article md">${bodyHtml}</article>
     `;
 
-    const docSourceBtn = document.getElementById("docSourceBtn");
-    docSourceBtn.onclick = () => copyText(doc.source_uri, docSourceBtn, doc.source_file, "已复制链接");
     bindAnchorButtons();
     const copyDocMdBtn = document.getElementById("copyDocMdBtn");
     copyDocMdBtn.onclick = () => copyText(doc.markdown, copyDocMdBtn, "复制 Markdown");
